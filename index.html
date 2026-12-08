@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#2a1f14">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>أسطورة الوادي</title>
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div id="game-holder">
+  <canvas id="game-canvas"></canvas>
+
+  <!-- شاشة تدوير الهاتف -->
+  <div id="rotate-notice" class="hidden">
+    <div class="rotate-icon">⟳</div>
+    <p>أدر هاتفك إلى الوضع الأفقي<br>لتجربة أفضل</p>
+  </div>
+
+  <!-- شاشة التحميل -->
+  <div id="loading-screen">
+    <div class="loading-title">أسطورة الوادي</div>
+    <div class="loading-sub">قصة من قرية الطين</div>
+    <div class="loading-bar"><div id="loading-fill"></div></div>
+  </div>
+
+  <!-- القائمة الرئيسية -->
+  <div id="main-menu" class="screen hidden">
+    <div class="menu-box">
+      <h1 class="game-title">أسطورة الوادي</h1>
+      <p class="game-subtitle">مغامرة من قرية الطين إلى الأطلال</p>
+      <button id="btn-continue" class="menu-btn primary hidden">متابعة اللعب</button>
+      <button id="btn-new-game" class="menu-btn primary">لعبة جديدة</button>
+      <button id="btn-menu-settings" class="menu-btn">الإعدادات</button>
+      <p class="menu-hint">أفضل تجربة على الهاتف بالوضع الأفقي</p>
+    </div>
+  </div>
+
+  <!-- واجهة اللعب -->
+  <div id="hud" class="hidden">
+    <div id="hud-top-right">
+      <div class="stat-row">
+        <span class="stat-label">❤️</span>
+        <div class="stat-bar"><div id="bar-health" class="stat-fill health"></div></div>
+      </div>
+      <div class="stat-row">
+        <span class="stat-label">⚡</span>
+        <div class="stat-bar"><div id="bar-energy" class="stat-fill energy"></div></div>
+      </div>
+      <div id="coins-display">🪙 <span id="coins-value">٠</span></div>
+      <div id="clock-display">🕗 <span id="clock-value">٨:٠٠</span></div>
+    </div>
+
+    <div id="quest-tracker">
+      <div id="quest-title">المهمة</div>
+      <div id="quest-objective">…</div>
+    </div>
+
+    <canvas id="minimap" width="140" height="140"></canvas>
+
+    <div id="tutorial-tip" class="hidden"></div>
+    <div id="toast" class="hidden"></div>
+
+    <!-- عصا التحكم -->
+    <div id="touch-left">
+      <div id="joystick-base" class="hidden">
+        <div id="joystick-knob"></div>
+      </div>
+      <div id="joystick-hint">◄ التحرك ►</div>
+    </div>
+
+    <!-- أزرار الإجراءات -->
+    <div id="touch-right">
+      <button id="btn-interact" class="action-btn interact hidden">💬<span>تفاعل</span></button>
+      <button id="btn-jump" class="action-btn">⤒<span>قفز</span></button>
+      <button id="btn-attack" class="action-btn">✊<span>هجوم</span></button>
+      <button id="btn-run" class="action-btn run">»<span>جري</span></button>
+      <button id="btn-pause" class="pause-btn">⏸</button>
+    </div>
+  </div>
+
+  <!-- الحوار -->
+  <div id="dialogue" class="hidden">
+    <div id="dialogue-name">…</div>
+    <div id="dialogue-text">…</div>
+    <div id="dialogue-choices"></div>
+    <button id="dialogue-next" class="menu-btn primary">التالي ◄</button>
+  </div>
+
+  <!-- الإيقاف المؤقت -->
+  <div id="pause-menu" class="screen hidden">
+    <div class="menu-box">
+      <h2>إيقاف مؤقت</h2>
+      <button id="btn-resume" class="menu-btn primary">متابعة</button>
+      <button id="btn-save" class="menu-btn">حفظ الآن</button>
+      <button id="btn-pause-settings" class="menu-btn">الإعدادات</button>
+      <button id="btn-to-menu" class="menu-btn">القائمة الرئيسية</button>
+    </div>
+  </div>
+
+  <!-- الإعدادات -->
+  <div id="settings-menu" class="screen hidden">
+    <div class="menu-box">
+      <h2>الإعدادات</h2>
+      <div class="setting-row">
+        <label for="set-quality">جودة الرسومات</label>
+        <select id="set-quality">
+          <option value="low">منخفضة</option>
+          <option value="medium" selected>متوسطة</option>
+          <option value="high">عالية</option>
+        </select>
+      </div>
+      <div class="setting-row">
+        <label for="set-sound">الصوت</label>
+        <select id="set-sound">
+          <option value="on" selected>مفعّل</option>
+          <option value="off">مغلق</option>
+        </select>
+      </div>
+      <div class="setting-row">
+        <label for="set-btnsize">حجم الأزرار</label>
+        <input type="range" id="set-btnsize" min="80" max="140" value="100">
+      </div>
+      <div class="setting-row">
+        <label for="set-camsens">حساسية الكاميرا</label>
+        <input type="range" id="set-camsens" min="50" max="150" value="100">
+      </div>
+      <button id="btn-settings-close" class="menu-btn primary">إغلاق</button>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
