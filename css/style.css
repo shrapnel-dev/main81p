@@ -1,0 +1,224 @@
+/* أسطورة الوادي — واجهة عربية RTL */
+:root {
+  --sand: #e8c98f;
+  --sand-dark: #b98d4f;
+  --clay: #a3622f;
+  --teal: #1f6f6b;
+  --dark: #241a10;
+  --panel: rgba(36, 26, 16, 0.88);
+  --gold: #f0b429;
+  --btn-scale: 1;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body {
+  width: 100%; height: 100%;
+  overflow: hidden;
+  background: #1a1208;
+  font-family: "Noto Naskh Arabic", "Amiri", "Segoe UI", Tahoma, Arial, sans-serif;
+  direction: rtl;
+  color: #f5ead3;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.hidden { display: none !important; }
+
+#game-holder { position: fixed; inset: 0; }
+#game-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+
+/* ---------- شاشة التحميل ---------- */
+#loading-screen {
+  position: absolute; inset: 0; z-index: 60;
+  background: radial-gradient(circle at 50% 40%, #3d2c18, #1a1208);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+}
+.loading-title { font-size: 42px; font-weight: bold; color: var(--gold); text-shadow: 0 2px 8px #000; }
+.loading-sub { font-size: 20px; color: var(--sand); }
+.loading-bar { width: 60%; max-width: 380px; height: 10px; background: #00000066; border-radius: 6px; overflow: hidden; border: 1px solid var(--sand-dark); }
+#loading-fill { width: 0%; height: 100%; background: linear-gradient(90deg, var(--sand), var(--gold)); transition: width 0.3s; }
+
+/* ---------- القوائم ---------- */
+.screen {
+  position: absolute; inset: 0; z-index: 50;
+  background: rgba(15, 10, 5, 0.72);
+  display: flex; align-items: center; justify-content: center;
+}
+.menu-box {
+  background: var(--panel);
+  border: 2px solid var(--sand-dark);
+  border-radius: 18px;
+  padding: 26px 34px;
+  min-width: 300px; max-width: 92vw;
+  text-align: center;
+  box-shadow: 0 10px 40px #000c;
+}
+.game-title { font-size: 46px; color: var(--gold); text-shadow: 0 3px 10px #000; margin-bottom: 4px; }
+.game-subtitle { font-size: 19px; color: var(--sand); margin-bottom: 20px; }
+.menu-box h2 { font-size: 30px; color: var(--gold); margin-bottom: 16px; }
+.menu-btn {
+  display: block; width: 100%;
+  margin: 9px 0; padding: 13px 20px;
+  font-family: inherit; font-size: 21px; font-weight: bold;
+  color: #f5ead3; background: #4a3620;
+  border: 2px solid var(--sand-dark); border-radius: 12px;
+  cursor: pointer;
+}
+.menu-btn:active { background: var(--clay); }
+.menu-btn.primary { background: var(--teal); border-color: #35a09a; }
+.menu-hint { margin-top: 14px; font-size: 15px; color: #c9b895; }
+
+/* ---------- واجهة اللعب ---------- */
+#hud { position: absolute; inset: 0; z-index: 20; pointer-events: none; }
+#hud button { pointer-events: auto; }
+
+#hud-top-right {
+  position: absolute; top: 10px; right: 12px;
+  display: flex; flex-direction: column; gap: 5px; align-items: flex-start;
+}
+.stat-row { display: flex; align-items: center; gap: 6px; }
+.stat-label { font-size: 17px; }
+.stat-bar {
+  width: 150px; height: 15px;
+  background: #000000aa; border: 1px solid #ffffff55; border-radius: 8px; overflow: hidden;
+}
+.stat-fill { height: 100%; width: 100%; transition: width 0.25s; }
+.stat-fill.health { background: linear-gradient(90deg, #d94141, #ff7b6b); }
+.stat-fill.energy { background: linear-gradient(90deg, #d9a013, #ffe07b); }
+#coins-display, #clock-display {
+  background: var(--panel); border: 1px solid var(--sand-dark);
+  border-radius: 10px; padding: 3px 10px; font-size: 17px; font-weight: bold;
+}
+
+#quest-tracker {
+  position: absolute; top: 10px; left: 12px;
+  max-width: 260px;
+  background: var(--panel); border: 1px solid var(--sand-dark);
+  border-right: 4px solid var(--gold);
+  border-radius: 10px; padding: 8px 12px;
+}
+#quest-title { font-size: 15px; color: var(--gold); font-weight: bold; }
+#quest-objective { font-size: 17px; margin-top: 2px; line-height: 1.5; }
+
+#minimap {
+  position: absolute; bottom: 14px; left: 12px;
+  width: 130px; height: 130px;
+  border: 2px solid var(--sand-dark); border-radius: 50%;
+  background: #2c2013cc;
+}
+
+#tutorial-tip {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  background: var(--panel); border: 2px solid var(--gold);
+  border-radius: 14px; padding: 12px 22px;
+  font-size: 20px; text-align: center; max-width: 80vw;
+  animation: tipPulse 2s infinite;
+}
+@keyframes tipPulse { 0%,100% { opacity: 1; } 50% { opacity: 0.75; } }
+
+#toast {
+  position: absolute; top: 20%; left: 50%; transform: translateX(-50%);
+  background: var(--panel); border: 2px solid var(--teal);
+  border-radius: 12px; padding: 10px 24px;
+  font-size: 20px; text-align: center; max-width: 85vw;
+}
+
+/* ---------- عصا التحكم ---------- */
+#touch-left {
+  position: absolute; left: 0; bottom: 0;
+  width: 45%; height: 70%;
+  pointer-events: auto;
+}
+#joystick-base {
+  position: absolute; width: 130px; height: 130px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  border: 2px solid rgba(255, 255, 255, 0.35);
+}
+#joystick-knob {
+  position: absolute; left: 50%; top: 50%;
+  width: 58px; height: 58px; border-radius: 50%;
+  background: rgba(240, 180, 41, 0.75);
+  border: 2px solid #fff8;
+  transform: translate(-50%, -50%);
+}
+#joystick-hint {
+  position: absolute; bottom: 26px; left: 34px;
+  width: 130px; height: 130px;
+  border-radius: 50%;
+  border: 2px dashed rgba(255,255,255,0.3);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 17px; color: rgba(255,255,255,0.55);
+}
+
+/* ---------- أزرار الإجراءات ---------- */
+#touch-right {
+  position: absolute; right: 0; bottom: 0;
+  width: 55%; height: 70%;
+  pointer-events: none;
+}
+.action-btn {
+  position: absolute;
+  width: calc(76px * var(--btn-scale)); height: calc(76px * var(--btn-scale));
+  border-radius: 50%;
+  border: 2px solid rgba(255,255,255,0.45);
+  background: rgba(40, 28, 15, 0.72);
+  color: #f5ead3;
+  font-family: inherit; font-size: calc(26px * var(--btn-scale));
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  pointer-events: auto; cursor: pointer;
+}
+.action-btn span { font-size: calc(13px * var(--btn-scale)); font-weight: bold; }
+.action-btn:active { background: rgba(160, 98, 47, 0.9); }
+#btn-jump { left: 18px; bottom: 24px; }
+#btn-attack { left: calc(104px * var(--btn-scale)); bottom: 76px; }
+#btn-interact { left: 26px; bottom: calc(118px * var(--btn-scale)); background: rgba(31, 111, 107, 0.85); border-color: #63d3cc; }
+#btn-run { left: calc(126px * var(--btn-scale)); bottom: 8px; font-size: calc(24px * var(--btn-scale)); }
+#btn-run.active { background: var(--teal); }
+.pause-btn {
+  position: absolute; top: 10px; left: 50%;
+  transform: translateX(-50%);
+  width: 46px; height: 46px; border-radius: 12px;
+  border: 1px solid var(--sand-dark);
+  background: var(--panel); color: #f5ead3; font-size: 20px;
+  pointer-events: auto; cursor: pointer;
+}
+
+/* ---------- الحوار ---------- */
+#dialogue {
+  position: absolute; z-index: 40;
+  left: 50%; bottom: 12px; transform: translateX(-50%);
+  width: min(760px, 94vw);
+  background: var(--panel);
+  border: 2px solid var(--gold); border-radius: 16px;
+  padding: 14px 20px 16px;
+}
+#dialogue-name {
+  display: inline-block;
+  background: var(--teal); color: #fff;
+  border-radius: 8px; padding: 2px 14px;
+  font-size: 19px; font-weight: bold; margin-bottom: 8px;
+}
+#dialogue-text { font-size: 21px; line-height: 1.7; min-height: 56px; }
+#dialogue-choices { display: flex; flex-direction: column; gap: 7px; margin-top: 10px; }
+.choice-btn {
+  font-family: inherit; font-size: 19px; text-align: right;
+  padding: 10px 16px; border-radius: 10px;
+  background: #4a3620; color: #f5ead3;
+  border: 1px solid var(--sand-dark); cursor: pointer;
+}
+.choice-btn:active { background: var(--clay); }
+#dialogue-next { width: auto; display: inline-block; margin-top: 10px; padding: 9px 34px; }
+
+/* ---------- تدوير الهاتف ---------- */
+#rotate-notice {
+  position: absolute; inset: 0; z-index: 70;
+  background: #1a1208;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 12px; font-size: 22px; text-align: center;
+}
+.rotate-icon { font-size: 60px; animation: spin 2s infinite linear; }
+@keyframes spin { from { transform: rotate(0); } to { transform: rotate(360deg); } }
+
+@media (orientation: landscape) {
+  #rotate-notice { display: none; }
+}
